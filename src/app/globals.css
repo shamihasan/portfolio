@@ -1,150 +1,83 @@
-@import "tailwindcss";
+/* Existing global styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* Base dark theme colors (can be overridden by theme-specific variables if needed) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background-color: #0a0a0a;
+  --text-color: #e0e0e0;
+  --secondary-text-color: #a0a0a0;
+  --card-background: #1a1a1a;
+  --border-color: #333333;
 }
 
-/* Removed non-standard @theme inline block */
+/* Theme-specific CSS variables */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Purple Neon Theme */
+[data-theme='purple-neon'] {
+  --primary-color: #a78bfa; /* purple-400 */
+  --accent-color: #ec4899;  /* pink-500 */
+  --gradient-start: #8b5cf6; /* purple-600 */
+  --gradient-end: #ec4899;   /* pink-500 */
+  --border-accent: rgba(167, 139, 250, 0.3); /* primary-color with 30% opacity */
 }
 
+/* Ocean Blue Theme */
+[data-theme='ocean-blue'] {
+  --primary-color: #38b2ac; /* teal-400 */
+  --accent-color: #06b6d4;  /* cyan-500 */
+  --gradient-start: #0ea5e9; /* sky-500 */
+  --gradient-end: #06b6d4;   /* cyan-500 */
+  --border-accent: rgba(56, 178, 172, 0.3); /* primary-color with 30% opacity */
+}
+
+/* Emerald Dark Theme */
+[data-theme='emerald-dark'] {
+  --primary-color: #34d399; /* emerald-400 */
+  --accent-color: #10b981;  /* emerald-500 */
+  --gradient-start: #059669; /* emerald-600 */
+  --gradient-end: #10b981;   /* emerald-500 */
+  --border-accent: rgba(52, 211, 153, 0.3); /* primary-color with 30% opacity */
+}
+
+/* Sunset Orange Theme */
+[data-theme='sunset-orange'] {
+  --primary-color: #fb923c; /* orange-400 */
+  --accent-color: #ef4444;  /* red-500 */
+  --gradient-start: #f97316; /* orange-500 */
+  --gradient-end: #ef4444;   /* red-500 */
+  --border-accent: rgba(251, 146, 60, 0.3); /* primary-color with 30% opacity */
+}
+
+/* Apply base colors to body (can be extended to use theme variables if base background/text also changes) */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-  overflow-x: hidden; /* Prevent horizontal scroll on animations */
+  background-color: var(--background-color);
+  color: var(--text-color);
+  /* Smooth transition for base colors if they were to change */
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 6rem; /* Adjust for fixed Navbar height */
+/* Global transitions for smooth theme changes on elements using CSS variables */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
-/* Custom animations */
-@keyframes float {
-  0% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-  100% {
-    transform: translateY(0);
-  }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
+/* Custom animations (ensure these are defined if used by components like LoadingScreen) */
 @keyframes spin-slow {
-  0% {
+  from {
     transform: rotate(0deg);
   }
-  100% {
+  to {
     transform: rotate(360deg);
   }
 }
 
 @keyframes pulse-fast {
   0%, 100% {
-    transform: scale(1);
     opacity: 1;
   }
   50% {
-    transform: scale(1.2);
-    opacity: 0.7;
+    opacity: 0.5;
   }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 4s linear infinite;
-}
-
-.animate-pulse-fast {
-  animation: pulse-fast 1.5s ease-in-out infinite;
-}
-
-
-/* Glassmorphism enhancements */
-.glass {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-/* Button glow effect */
-.btn-glow {
-  position: relative;
-  overflow: hidden;
-  z-index: 1;
-}
-
-.btn-glow::before {
-  content: '';
-  position: absolute;
-  inset: -2px; /* Slightly larger than the button */
-  background: linear-gradient(45deg, #9333ea, #ec4899, #9333ea);
-  border-radius: inherit;
-  filter: blur(8px);
-  opacity: 0;
-  transition: opacity 0.5s ease, transform 0.5s ease;
-  z-index: -1;
-}
-
-.btn-glow:hover::before {
-  opacity: 1;
-  transform: scale(1.05); /* Subtle scale on hover for glow */
-}
-
-/* Project card spotlight effect */
-.project-card-spotlight {
-  position: relative;
-  overflow: hidden;
-}
-
-.project-card-spotlight::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  background: radial-gradient(circle at center, rgba(168, 85, 247, 0.3) 0%, transparent 70%);
-  transform: translate(-50%, -50%);
-  opacity: 0;
-  transition: width 0.4s ease, height 0.4s ease, opacity 0.4s ease;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.project-card-spotlight:hover::before {
-  width: 200%; /* Make it large enough to cover the card */
-  height: 200%;
-  opacity: 1;
-}
-
-/* Navbar active link indicator */
-.navbar-link.active {
-  position: relative;
-  color: #a78bfa; /* Purple-300 */
-}
-
-.navbar-link.active::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(to right, #a78bfa, #d8b4fe); /* Purple gradient */
-  border-radius: 9999px;
 }
