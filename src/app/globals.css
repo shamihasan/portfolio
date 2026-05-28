@@ -56,6 +56,8 @@ body {
   color: var(--text-color);
   /* Smooth transition for base colors if they were to change */
   transition: background-color 0.3s ease, color 0.3s ease;
+  /* DIAGNOSTIC: Add a red border to see if globals.css is being applied */
+  border: 5px solid red; 
 }
 
 /* Global transitions for smooth theme changes on elements using CSS variables */
