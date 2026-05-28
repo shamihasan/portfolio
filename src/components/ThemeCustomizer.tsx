@@ -32,33 +32,24 @@ export default function ThemeCustomizer() {
     };
   }, [isOpen]);
 
-  // Determine the indicator dot color based on the current theme's accent
-  const getIndicatorDotColor = (themeName: ThemeName) => {
-    switch (themeName) {
-      case 'purple-neon': return 'bg-pink-500';
-      case 'ocean-blue': return 'bg-cyan-400';
-      case 'emerald-dark': return 'bg-teal-400';
-      case 'sunset-orange': return 'bg-red-500';
-      default: return 'bg-gray-500';
-    }
-  };
-
   return (
     <div className="fixed bottom-8 right-8 z-50">
       {/* Floating Theme Switcher Button */}
       <button
         ref={buttonRef}
         onClick={() => setIsOpen(!isOpen)}
-        className="relative w-14 h-14 rounded-full bg-gradient-to-br from-purple-600 to-pink-500 text-white flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500"
+        className="relative w-14 h-14 rounded-full text-white flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500"
+        style={{ background: 'linear-gradient(to bottom right, var(--gradient-start), var(--gradient-end))' }}
         aria-label="Open theme customizer"
       >
         <PaintBrushIcon className="w-7 h-7" />
         {/* Active theme indicator dot */}
         <span
-          className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-gray-900 transition-all duration-300 ease-in-out
-            ${getIndicatorDotColor(currentTheme)}
-          `}
-          style={{ transform: isOpen ? 'scale(0)' : 'scale(1)' }} // Hide when panel is open
+          className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-gray-900 transition-all duration-300 ease-in-out`}
+          style={{
+            transform: isOpen ? 'scale(0)' : 'scale(1)',
+            backgroundColor: 'var(--accent-color)'
+          }}
         ></span>
       </button>
 

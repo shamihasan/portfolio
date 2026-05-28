@@ -12,22 +12,23 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 // Define the themes with their gradient values for preview in the customizer
+// These gradients now correctly reference the generic CSS variables
 const themesConfig = [
   {
     name: 'purple-neon',
-    gradient: 'linear-gradient(to right, var(--purple-neon-gradient-start), var(--purple-neon-gradient-end))',
+    gradient: 'linear-gradient(to right, var(--gradient-start), var(--gradient-end))',
   },
   {
     name: 'ocean-blue',
-    gradient: 'linear-gradient(to right, var(--ocean-blue-gradient-start), var(--ocean-blue-gradient-end))',
+    gradient: 'linear-gradient(to right, var(--gradient-start), var(--gradient-end))',
   },
   {
     name: 'emerald-dark',
-    gradient: 'linear-gradient(to right, var(--emerald-dark-gradient-start), var(--emerald-dark-gradient-end))',
+    gradient: 'linear-gradient(to right, var(--gradient-start), var(--gradient-end))',
   },
   {
     name: 'sunset-orange',
-    gradient: 'linear-gradient(to right, var(--sunset-orange-gradient-start), var(--sunset-orange-gradient-end))',
+    gradient: 'linear-gradient(to right, var(--gradient-start), var(--gradient-end))',
   },
 ];
 
