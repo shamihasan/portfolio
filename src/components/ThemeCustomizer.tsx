@@ -1,3 +1,5 @@
+'use client'; // Add this directive
+
 import React, { useState, useEffect, useRef } from 'react';
 import { useTheme, ThemeName } from '../context/ThemeContext';
 import { PaintBrushIcon } from '@heroicons/react/24/solid'; // Assuming @heroicons/react is installed

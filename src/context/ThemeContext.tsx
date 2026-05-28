@@ -1,3 +1,5 @@
+'use client'; // Add this directive
+
 import React, { createContext, useState, useEffect, useContext, ReactNode } from 'react';
 
 // Define theme types
